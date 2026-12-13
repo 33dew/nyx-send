@@ -58,8 +58,9 @@ function Login() {
     setError(null);
     try {
       await post("/auth/login", { email, password });
-      client.clear();
-      await client.fetchQuery({ queryKey: ["me"], queryFn: () => get<Me>("/me") });
+      const session = await get<Me>("/me");
+      client.removeQueries({ predicate: (q) => q.queryKey[0] !== "me" });
+      client.setQueryData(["me"], session);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Nie udało się zalogować.");
     } finally {
