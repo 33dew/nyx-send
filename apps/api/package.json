@@ -1,0 +1,26 @@
+{
+  "name": "@nyx-send/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch --experimental-strip-types src/index.ts",
+    "start": "node --env-file-if-exists=.env --experimental-strip-types src/index.ts",
+    "setup": "node --env-file-if-exists=.env --experimental-strip-types src/setup.ts",
+    "test": "node --env-file-if-exists=.env --experimental-strip-types --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "hono": "4.13.21",
+    "mailparser": "^3.15.0",
+    "nodemailer": "^10.6.1",
+    "smtp-server": "^3.21.7"
+  },
+  "devDependencies": {
+    "@types/mailparser": "^3.9.0",
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
+    "@types/smtp-server": "^3.5.13",
+    "typescript": "^7.0.2"
+  }
+}

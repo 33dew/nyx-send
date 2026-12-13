@@ -1,0 +1,27 @@
+[Unit]
+Description=Nyx Send
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=nyxsend
+Group=nyxsend
+WorkingDirectory=/opt/nyx-send/api
+EnvironmentFile=/etc/nyx-send.env
+ExecStart=/usr/bin/node --experimental-strip-types src/index.ts
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/nyx-send
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

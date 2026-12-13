@@ -1,0 +1,24 @@
+services:
+  stalwart:
+    image: stalwartlabs/stalwart:v1.2.4
+    container_name: nyxsend-stalwart
+    environment:
+      STALWART_PUBLIC_URL: http://localhost:18080
+      STALWART_RECOVERY_ADMIN: recovery:dev-recovery-pass
+    ports:
+      - "18080:8080"
+      - "12525:25"
+      - "12465:465"
+      - "12587:587"
+      - "12993:993"
+    volumes:
+      - stalwart-etc:/etc/stalwart
+      - stalwart-data:/var/lib/stalwart
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: nyxsend-mailpit
+    ports:
+      - "18025:8025"
+volumes:
+  stalwart-etc:
+  stalwart-data:

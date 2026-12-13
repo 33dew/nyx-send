@@ -1,0 +1,15 @@
+{
+  "name": "nyx-send",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:stalwart": "docker compose -f dev/compose.yaml up -d && node --experimental-strip-types dev/setup.ts",
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -C apps/api test"
+  }
+}

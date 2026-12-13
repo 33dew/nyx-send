@@ -1,0 +1,5 @@
+packages:
+  - apps/*
+minimumReleaseAge: 20160
+minimumReleaseAgeExclude:
+  - "@tesseraui/*"
