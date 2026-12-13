@@ -71,6 +71,8 @@ pnpm test
 4. Uruchom `node --env-file=/etc/nyx-send.env --experimental-strip-types src/setup.ts` w `/opt/nyx-send/api`.
 5. Zainstaluj [`deploy/nyx-send.service`](deploy/nyx-send.service) i [`deploy/nginx.conf`](deploy/nginx.conf).
 
+Kolejne aktualizacje robi `pnpm run deploy` ([`scripts/deploy.sh`](scripts/deploy.sh)): typecheck, build, rsync i restart usługi. Host i adres ustawisz zmiennymi `DEPLOY_HOST` i `DEPLOY_URL`.
+
 Uwagi:
 
 - Ścieżka `/internal/stalwart` przyjmuje zdarzenia tylko z tokenem i nie powinna być wystawiona przez nginx. Stalwart woła ją bezpośrednio na `127.0.0.1:8790`.
